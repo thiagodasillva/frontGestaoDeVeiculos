@@ -46,25 +46,37 @@ const Clientes = () => {
   const resetForm = () => {
     setFormData({ name: '', cpf: '', telefone: '', password: '' });
     setEditingId(null);
+    loadClientes()
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="principal">
       <Navbar />
       <div className="p-8 max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold text-blue-900 mb-6">Gestão de Clientes</h1>
+        <h1 className="cabeçalho">Gestão de Clientes</h1>
 
         <div className="grid md:grid-cols-3 gap-8">
           {/* Formulário */}
-          <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-md h-fit">
+
+
+          
+          <form onSubmit={handleSubmit} className="formularioCadastro">
             <h2 className="text-xl font-semibold mb-4">{editingId ? 'Editar' : 'Novo'} Cliente</h2>
             <input className="w-full mb-3 p-2 border rounded" placeholder="Nome" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
             <input className="w-full mb-3 p-2 border rounded" placeholder="CPF (somente números)" value={formData.cpf} onChange={e => setFormData({...formData, cpf: e.target.value})} required />
             <input className="w-full mb-3 p-2 border rounded" placeholder="Telefone" value={formData.telefone} onChange={e => setFormData({...formData, telefone: e.target.value})} required />
             {!editingId && <input className="w-full mb-4 p-2 border rounded" type="password" placeholder="Senha" onChange={e => setFormData({...formData, password: e.target.value})} required />}
-            <button className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">Salvar</button>
+            <button className="salvarAlteracoes">Salvar</button>
             {editingId && <button onClick={resetForm} className="w-full mt-2 text-gray-500">Cancelar</button>}
           </form>
+
+
+
+
+
+
+
+
 
           {/* Listagem e Busca */}
           <div className="md:col-span-2">
