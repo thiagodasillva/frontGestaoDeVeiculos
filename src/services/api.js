@@ -1,7 +1,7 @@
-import axios from "axios";
+import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'http://localhost:8080/api', // Ajuste para a porta do seu Spring Boot
+    baseURL: 'http://localhost:8080/api', // A porta do Spring Boot
 });
 
 api.interceptors.request.use((config) => {

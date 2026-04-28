@@ -1,15 +1,17 @@
 import { useForm } from 'react-hook-form';
 import { useContext } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 
 export function Login() {
   const { register, handleSubmit } = useForm();
   const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data) => {
     try {
       await login(data);
-      window.location.href = '/dashboard';
+      navigate('/dashboard');
     } catch (error) {
       alert("Erro ao logar! Verifique CPF/Senha");
     }

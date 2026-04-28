@@ -1,23 +1,23 @@
-import { createContext, useState, ReactNode } from 'react';
+import { createContext, useState, useEffect } from 'react';
 import api from '../services/api';
 
-interface AuthContextData {
-  signed: boolean;
-  login: (credentials: any) => Promise<void>;
-  logout: () => void;
-}
+export const AuthContext = createContext({});
 
-export const AuthContext = createContext<AuthContextData>({} as AuthContextData);
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState(null);
 
-export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [token, setToken] = useState(localStorage.getItem('token'));
+  useEffect(() => {
+    const storedToken = localStorage.getItem('token');
+    if (storedToken) {
+      setToken(storedToken);
+    }
+  }, []);
 
-  async function login(credentials: any) {
+  async function login(credentials) {
     const response = await api.post('/auth/login', credentials);
     const { token } = response.data;
     localStorage.setItem('token', token);
     setToken(token);
-    api.defaults.headers.Authorization = `Bearer ${token}`;
   }
 
   function logout() {
